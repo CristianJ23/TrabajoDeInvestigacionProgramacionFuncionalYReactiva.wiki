@@ -47,7 +47,20 @@ def media(a: Double, b: Double): Double = (a + b) / 2
 
 def Integracion(a: Double, b: Double, fun: Double => Double): Double = ((b - a) /6) * (fun(a) + 4*(fun(media(a, b))) + fun(b))
 ``` 
+la funcion llamada media definida como una funcion sin nombre es usada para calcular la division de la suma de dos variables recibidas
+que en este caso seran los limites de la integral, seguidamente a esta suma se la dividira entre 2 y su resultado, el cual sera un Double sera usado posteriormente en la funcion Integracion
 
+ La funcion integracion recibe dos parametros:
+   a = limite inferior de la integral
+   b = limite superior de la integral 
+   fun = funcion que sera evaluada dentro de la funcion Integracion 
+   
+   Al recibir los limites se realiza una division de la resta del limite superior y el mite inferior entre 6,
+posteriormente a este resultado se lo multiplica por la suma de:
+  la funcion recibida en Integracion calculada con el prametro a +
+  la multiplicacion de 4 por el resultado de calcular con la funcion media enviando hambos limites y luego ese resultado 
+pasado a la funcion que recibe Integracion +
+  la funcion recibida en Integracion calculada con el prametro b
 
 3. Calcula el error que se presenta en cada aproximación. El error es igual al valor absoluto de la resta entre el valor esperado y el valor obtenido, así:
 ![Screenshot from 2023-11-21 20-27-43](https://github.com/CristianJ23/TrabajoDeInvestigacionProgramacionFuncionalYReactiva/assets/116311718/ae84b8e2-b333-4dd7-9d01-6fc128302919)
@@ -55,6 +68,10 @@ def Integracion(a: Double, b: Double, fun: Double => Double): Double = ((b - a) 
 ```scala
 def error(valorEsperado: Double, valorObtenido: Double): Double = valorEsperado - valorObtenido
 ``` 
+
+la funcion error recibe un double que sera el valor real del calculo de la integral y otro parametro que sera el valor obtenido
+  por el uso de la funcion Integracion.
+  Dentro de error se realizara la resta de el valor esperado menos el valor obtenido de esta forma calculando el error entre ambos valores
 
 Referencias:
 
